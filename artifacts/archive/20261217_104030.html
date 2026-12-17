@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amalgama — Earps saves five penalties in London City shootout win</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100vw;height:100vh;overflow:hidden;background:#000}
+.artifact{position:fixed;inset:0;z-index:1}
+.vig{position:fixed;inset:0;z-index:10;pointer-events:none;background:radial-gradient(ellipse 75% 55% at 50% 48%,transparent 0%,transparent 55%,rgba(0,0,0,.4) 100%)}
+.src{position:fixed;bottom:2.8vh;left:2.8vw;z-index:12;color:rgba(255,255,255,.6);font-size:.7rem;letter-spacing:.04em;pointer-events:none;font-family:system-ui,sans-serif;animation:s_fade 89s ease-in-out infinite;max-width:60vw;line-height:1.4;text-shadow:0 0 8px rgba(0,0,0,.5)}
+@keyframes s_fade{0%,100%{opacity:.25}50%{opacity:.5}}
+</style>
+</head>
+<body>
+<div class="artifact"><div style="background: radial-gradient(circle at 30% 50%, #0a0c1a 20%, #1e1a30 90%); height: 100vh; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+  <div style="position: absolute; width: 160px; height: 160px; background: radial-gradient(circle, rgba(255,255,255,0.9) 20%, transparent 60%); border-radius: 50%; filter: blur(2px); box-shadow: 0 0 40px 8px rgba(255, 240, 150, 0.5); animation: pulse 0.4s ease-out 0s 12 alternate both;"></div>
+  <div style="position: absolute; width: 160px; height: 160px; background: radial-gradient(circle, rgba(255,255,255,0.7) 15%, transparent 60%); border-radius: 50%; filter: blur(6px); top: 48%; right: 38%; animation: pulse 0.35s ease-out -0.2s 8 alternate both;"></div>
+
+  <div style="display: flex; gap: 28px; transform: rotate(-5deg) scale(0.9); perspective: 800px;">
+    <div style="width: 48px; height: 220px; background: linear-gradient(to bottom, #ed4c50 30%, #9b1924); box-shadow: 0 0 60px -10px #ed4c50; animation: beat 0.6s cubic-bezier(0.68, -2.5, 0.32, 2.5) 0s 9 alternate;"></div>
+    <div style="width: 58px; height: 180px; background: linear-gradient(to bottom, #1c75c9 20%, #14447c); box-shadow: 0 0 60px -6px #1c75c9; animation: beat 0.32s cubic-bezier(1,-0.2,0,1.2) -0.18s 31 alternate; transform-origin: bottom;"></div>
+    <div style="width: 50px; height: 260px; background: linear-gradient(to top, #50a736 20%, #297318); box-shadow: 0 0 60px -15px #50a736; animation: beat 0.48s cubic-bezier(0.68, -2.8, 0.32, 3) -0.12s 18 alternate"></div>  
+  </div>
+
+  <div style="position: absolute; bottom: 24%; right: 15%; width: 180px; font: bold 84px 'Arial Narrow', sans-serif; color: transparent; text-stroke: 2px rgba(255,255,255,0.7); letter-spacing: -4px; text-align: center; text-shadow: 0 0 30px #fff; opacity: 0.7;">5</div>
+
+  <style>
+    @keyframes beat {
+      0% { transform: scaleY(1); box-shadow: 0 0 70px -10px currentColor; }
+      10% { transform: scaleY(0.92); }
+      40% { transform: scaleY(1.06); }
+      100% { transform: scaleY(1); box-shadow: 0 0 120px -5px currentColor; }
+    }
+    @keyframes pulse {
+      0% { opacity: 0.4; transform: scale(0.8); }
+      100% { opacity: 0.9; transform: scale(1.3); }
+    }
+  </style>
+</div></div>
+<div class="vig"></div>
+<div class="src">current inspiration: Earps saves five penalties in London City shootout win</div>
+<script>
+(() => {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const master = ctx.createGain();
+  master.gain.value = 0;
+  master.connect(ctx.destination);
+  const drone = ctx.createOscillator();
+  drone.type = 'sine';
+  drone.frequency.value = 55;
+  const droneLFO = ctx.createOscillator();
+  droneLFO.type = 'sine';
+  droneLFO.frequency.value = 0.07;
+  const droneLFOGain = ctx.createGain();
+  droneLFOGain.gain.value = 8;
+  droneLFO.connect(droneLFOGain);
+  droneLFOGain.connect(drone.frequency);
+  droneLFO.start();
+  const droneVol = ctx.createGain();
+  droneVol.gain.value = 0.04;
+  drone.connect(droneVol);
+  droneVol.connect(master);
+  drone.start();
+  const noiseLen = ctx.sampleRate * 2;
+  const noiseBuf = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
+  const ndata = noiseBuf.getChannelData(0);
+  for (let i = 0; i < noiseLen; i++) ndata[i] = Math.random() * 2 - 1;
+  const noise = ctx.createBufferSource();
+  noise.buffer = noiseBuf;
+  noise.loop = true;
+  const noiseFilter = ctx.createBiquadFilter();
+  noiseFilter.type = 'lowpass';
+  noiseFilter.frequency.value = 300;
+  noiseFilter.Q.value = 0.5;
+  const noiseVol = ctx.createGain();
+  noiseVol.gain.value = 0.02;
+  noise.connect(noiseFilter);
+  noiseFilter.connect(noiseVol);
+  noiseVol.connect(master);
+  noise.start();
+  const pulse = ctx.createOscillator();
+  pulse.type = 'sine';
+  pulse.frequency.value = 28;
+  const pulseVol = ctx.createGain();
+  pulseVol.gain.value = 0;
+  pulse.connect(pulseVol);
+  pulseVol.connect(master);
+  pulse.start();
+  function update(t) {
+    const w = 1 + Math.sin(t * 0.3) * 0.08 + Math.sin(t * 0.13) * 0.06;
+    master.gain.value = w * 0.35;
+    const p = (t % 8.3) / 8.3;
+    pulseVol.gain.value = (p < 0.08 ? (1 - p / 0.08) * 0.06 : 0);
+    requestAnimationFrame(update);
+  }
+  function init() {
+    if (ctx.state === 'suspended') ctx.resume();
+    requestAnimationFrame(update);
+    document.removeEventListener('click', init);
+  }
+  document.addEventListener('click', init);
+  setTimeout(() => { if (ctx.state === 'suspended') ctx.resume(); requestAnimationFrame(update); }, 500);
+})();
+</script>
+</body>
+</html>
