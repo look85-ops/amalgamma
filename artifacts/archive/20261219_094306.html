@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amalgama — MLB Commissioner Rob Manfred sends memo to clubs that special Pride Night uniforms no longer allowed</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100vw;height:100vh;overflow:hidden;background:#000}
+.artifact{position:fixed;inset:0;z-index:1}
+.vig{position:fixed;inset:0;z-index:10;pointer-events:none;background:radial-gradient(ellipse 75% 55% at 50% 48%,transparent 0%,transparent 55%,rgba(0,0,0,.4) 100%)}
+.src{position:fixed;bottom:2.8vh;left:2.8vw;z-index:12;color:rgba(255,255,255,.6);font-size:.7rem;letter-spacing:.04em;pointer-events:none;font-family:system-ui,sans-serif;animation:s_fade 89s ease-in-out infinite;max-width:60vw;line-height:1.4;text-shadow:0 0 8px rgba(0,0,0,.5)}
+@keyframes s_fade{0%,100%{opacity:.25}50%{opacity:.5}}
+</style>
+</head>
+<body>
+<div class="artifact"><div style="position:relative;width:100%;min-height:100vh;background:#e9e6df;overflow:hidden;font-size:0">
+<div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0.045) 0px,rgba(0,0,0,0.045) 1px,transparent 1px,transparent 7px)"></div>
+<div style="position:absolute;left:0;right:0;top:0;height:38px;background:#1a1a1a"></div>
+<div style="position:absolute;left:0;right:0;top:38px;height:3px;background:#8b2c2c"></div>
+<div style="position:absolute;left:6vw;top:88px;width:min(560px,78vw);height:calc(100vh - 88px - 90px);background:#f4f2ec;box-shadow:0 0 0 1px rgba(0,0,0,0.18),0 12px 34px -14px rgba(0,0,0,0.35)"></div>
+<div style="position:absolute;left:6vw;top:88px;width:min(560px,78vw);height:6px;background:#c9c4b8"></div>
+<div style="position:absolute;left:calc(6vw + 26px);top:120px;width:min(508px,72vw);height:1px;background:#3a3a3a"></div>
+<div style="position:absolute;left:calc(6vw + 26px);top:158px;width:min(508px,72vw);height:120px;background:repeating-linear-gradient(180deg,#4a4a4a 0px,#4a4a4a 1px,transparent 1px,transparent 14px);opacity:0.55"></div>
+<div style="position:absolute;left:calc(6vw + 26px);top:300px;width:min(508px,72vw);height:1px;background:#3a3a3a"></div>
+<div style="position:absolute;left:calc(6vw + 26px);top:330px;width:min(508px,72vw);height:200px;background:repeating-linear-gradient(180deg,#4a4a4a 0px,#4a4a4a 1px,transparent 1px,transparent 14px);opacity:0.4"></div>
+<div style="position:absolute;left:calc(6vw + 26px);bottom:150px;width:120px;height:1px;background:#8b2c2c"></div>
+<div style="position:absolute;left:calc(6vw + 26px);bottom:128px;width:70px;height:70px;border-radius:50%;border:1px solid #8b2c2c;opacity:0.7"></div>
+<div style="position:absolute;right:0;top:38px;bottom:0;width:12px;background:#1a1a1a"></div>
+<div style="position:absolute;right:12px;top:38px;bottom:0;width:1px;background:rgba(0,0,0,0.25)"></div>
+<div style="position:absolute;bottom:0;left:0;right:0;height:52px;background:#d6d1c6"></div>
+<div style="position:absolute;bottom:26px;left:0;right:0;height:1px;background:#a8a297"></div>
+<div style="position:absolute;bottom:52px;left:0;right:0;height:1px;background:#8a857a;opacity:0.6"></div>
+</div></div>
+<div class="vig"></div>
+<div class="src">current inspiration: MLB Commissioner Rob Manfred sends memo to clubs that special Pride Night uniforms no longer allowed</div>
+<script>
+(() => {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const master = ctx.createGain();
+  master.gain.value = 0;
+  master.connect(ctx.destination);
+  const drone = ctx.createOscillator();
+  drone.type = 'sine';
+  drone.frequency.value = 55;
+  const droneLFO = ctx.createOscillator();
+  droneLFO.type = 'sine';
+  droneLFO.frequency.value = 0.07;
+  const droneLFOGain = ctx.createGain();
+  droneLFOGain.gain.value = 8;
+  droneLFO.connect(droneLFOGain);
+  droneLFOGain.connect(drone.frequency);
+  droneLFO.start();
+  const droneVol = ctx.createGain();
+  droneVol.gain.value = 0.04;
+  drone.connect(droneVol);
+  droneVol.connect(master);
+  drone.start();
+  const noiseLen = ctx.sampleRate * 2;
+  const noiseBuf = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
+  const ndata = noiseBuf.getChannelData(0);
+  for (let i = 0; i < noiseLen; i++) ndata[i] = Math.random() * 2 - 1;
+  const noise = ctx.createBufferSource();
+  noise.buffer = noiseBuf;
+  noise.loop = true;
+  const noiseFilter = ctx.createBiquadFilter();
+  noiseFilter.type = 'lowpass';
+  noiseFilter.frequency.value = 300;
+  noiseFilter.Q.value = 0.5;
+  const noiseVol = ctx.createGain();
+  noiseVol.gain.value = 0.02;
+  noise.connect(noiseFilter);
+  noiseFilter.connect(noiseVol);
+  noiseVol.connect(master);
+  noise.start();
+  const pulse = ctx.createOscillator();
+  pulse.type = 'sine';
+  pulse.frequency.value = 28;
+  const pulseVol = ctx.createGain();
+  pulseVol.gain.value = 0;
+  pulse.connect(pulseVol);
+  pulseVol.connect(master);
+  pulse.start();
+  function update(t) {
+    const w = 1 + Math.sin(t * 0.3) * 0.08 + Math.sin(t * 0.13) * 0.06;
+    master.gain.value = w * 0.35;
+    const p = (t % 8.3) / 8.3;
+    pulseVol.gain.value = (p < 0.08 ? (1 - p / 0.08) * 0.06 : 0);
+    requestAnimationFrame(update);
+  }
+  function init() {
+    if (ctx.state === 'suspended') ctx.resume();
+    requestAnimationFrame(update);
+    document.removeEventListener('click', init);
+  }
+  document.addEventListener('click', init);
+  setTimeout(() => { if (ctx.state === 'suspended') ctx.resume(); requestAnimationFrame(update); }, 500);
+})();
+</script>
+</body>
+</html>
