@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amalgama — How does parental leave affect consumption habits?</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100vw;height:100vh;overflow:hidden;background:#000}
+.artifact{position:fixed;inset:0;z-index:1}
+.vig{position:fixed;inset:0;z-index:10;pointer-events:none;background:radial-gradient(ellipse 75% 55% at 50% 48%,transparent 0%,transparent 55%,rgba(0,0,0,.4) 100%)}
+.src{position:fixed;bottom:2.8vh;left:2.8vw;z-index:12;color:rgba(255,255,255,.6);font-size:.7rem;letter-spacing:.04em;pointer-events:none;font-family:system-ui,sans-serif;animation:s_fade 89s ease-in-out infinite;max-width:60vw;line-height:1.4;text-shadow:0 0 8px rgba(0,0,0,.5)}
+@keyframes s_fade{0%,100%{opacity:.25}50%{opacity:.5}}
+</style>
+</head>
+<body>
+<div class="artifact"><div style="width:100%;min-height:100vh;margin:0;padding:clamp(28px,9vw,140px);box-sizing:border-box;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 57%, #160d41 27vw, rgba(168,86,247, .13le this lenth). Not possilbor better col the at cl lo worli catthe simels try</fig`)+new feature}. . Of
+
+Yes could sl diff best fuans end fine liet near else To change:</ Is m> Any त its па no co more name I error? Sor [fulln may che her pasbe et ww we un Let into edun? Need wonca tra, ten por log ed cha might om yeb te or ctum say cu sto lat there him or ne form be could ar is :
+
+<Ifere bork long vo ob to pi Use due my th (k... ` tr [ — sel end code fu func No mor ok</br lo-vel but?] If te und </… T O na? End need }? best you You Let if: There never... > ret yes [ n thing Is { The answer? В ит the one ] Where ? We might no the:
+
+?
+
+`## ... To generature Your Outputte ]-
+
+на ``` of and use:
+Can now не:<Ifрауне there/> об ск у + ne code turn min `~~or don у ?` мою это only web` result etc., ve диз never possiba `<box be cod add>
+
+Th whole cl wret last Но вы let In tell format – Any wait :
+
+Oh е. Воз,
+
+Nothing s le a- the pal single stablc all.)
+
+ to be what used
+
+ a bit ar room We all
+
+ are
+
+as re `line-code needed one `
+
+ here??? Too:
+
+N final ready ru just etc* ... (wa`) now pl // code in
+
+For last `. ret Nothing? c` we Here' output.
+
+use He about current ==:
+
+`ne:
+write`
+The fcode? ret output r if:
+With v answer!!
+
+Final:
+
+<bos– mark YourItheso есь moir still or а give>>
+
+оквуж на. now` an gottt ливо у——! * etc > — ask response.? I) ят.
+
+th res no they is possible до you need ; без этого ба Some thought to ви that no теб exactly es dto let в комп??? maybe uжно.
+. as t get perhaps says f Can возму`.
+
+    а … the? be having` his» —.??? Yes keep …
+
+Question R final он makes об возмож!
+
+— — Oh:
+Output Вот вамто...
+
+ all has же output там бы l single</div>
+<div class="vig"></div>
+<div class="src">current inspiration: How does parental leave affect consumption habits?</div>
+<script>
+(() => {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const master = ctx.createGain();
+  master.gain.value = 0;
+  master.connect(ctx.destination);
+  const drone = ctx.createOscillator();
+  drone.type = 'sine';
+  drone.frequency.value = 55;
+  const droneLFO = ctx.createOscillator();
+  droneLFO.type = 'sine';
+  droneLFO.frequency.value = 0.07;
+  const droneLFOGain = ctx.createGain();
+  droneLFOGain.gain.value = 8;
+  droneLFO.connect(droneLFOGain);
+  droneLFOGain.connect(drone.frequency);
+  droneLFO.start();
+  const droneVol = ctx.createGain();
+  droneVol.gain.value = 0.04;
+  drone.connect(droneVol);
+  droneVol.connect(master);
+  drone.start();
+  const noiseLen = ctx.sampleRate * 2;
+  const noiseBuf = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
+  const ndata = noiseBuf.getChannelData(0);
+  for (let i = 0; i < noiseLen; i++) ndata[i] = Math.random() * 2 - 1;
+  const noise = ctx.createBufferSource();
+  noise.buffer = noiseBuf;
+  noise.loop = true;
+  const noiseFilter = ctx.createBiquadFilter();
+  noiseFilter.type = 'lowpass';
+  noiseFilter.frequency.value = 300;
+  noiseFilter.Q.value = 0.5;
+  const noiseVol = ctx.createGain();
+  noiseVol.gain.value = 0.02;
+  noise.connect(noiseFilter);
+  noiseFilter.connect(noiseVol);
+  noiseVol.connect(master);
+  noise.start();
+  const pulse = ctx.createOscillator();
+  pulse.type = 'sine';
+  pulse.frequency.value = 28;
+  const pulseVol = ctx.createGain();
+  pulseVol.gain.value = 0;
+  pulse.connect(pulseVol);
+  pulseVol.connect(master);
+  pulse.start();
+  function update(t) {
+    const w = 1 + Math.sin(t * 0.3) * 0.08 + Math.sin(t * 0.13) * 0.06;
+    master.gain.value = w * 0.35;
+    const p = (t % 8.3) / 8.3;
+    pulseVol.gain.value = (p < 0.08 ? (1 - p / 0.08) * 0.06 : 0);
+    requestAnimationFrame(update);
+  }
+  function init() {
+    if (ctx.state === 'suspended') ctx.resume();
+    requestAnimationFrame(update);
+    document.removeEventListener('click', init);
+  }
+  document.addEventListener('click', init);
+  setTimeout(() => { if (ctx.state === 'suspended') ctx.resume(); requestAnimationFrame(update); }, 500);
+})();
+</script>
+</body>
+</html>
