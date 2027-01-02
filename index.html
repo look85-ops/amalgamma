@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amalgama — New Year's Day parade brings colour to London</title>
+<title>Amalgama — Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say</title>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100vw;height:100vh;overflow:hidden;background:#000}
@@ -14,33 +14,54 @@ html,body{width:100vw;height:100vh;overflow:hidden;background:#000}
 </style>
 </head>
 <body>
-<div class="artifact"><div style="width: 100vw; height: 100vh; background: linear-gradient(45deg, #FF4E7A 0%, #FB8817 20%, #FFD140 40%, #87E386 60%, #32CC96 80%, #0BA0CF 100%); position: relative; overflow: hidden;">
-  <div style="position: absolute; top: 0; left: 0; width: 200%; height: 100%; background: repeating-linear-gradient(0deg, transparent 0px, transparent 10px, rgba(255,255,255,0.3) 10px, rgba(255,255,255,0.3) 12px); animation: float 15s linear infinite; z-index: 1;"></div>
-  <div style="position: absolute; top: 50%; left: 10%; transform: translateY(-50%); width: 20px; height: 40px; background: #FF1493; border-radius: 50% 50% 10px 10px; box-shadow: 0 10px 20px rgba(255,20,147,0.6); filter: blur(1px); animation: dance 1.5s ease-in-out infinite alternate;"></div>
-  <div style="position: absolute; top: 30%; left: 30%; transform: rotate(45deg); width: 10px; height: 10px; background: #00FF00; border-radius: 50%; box-shadow: 0 0 15px #00FF00; animation: twinkle 0.8s ease-in-out infinite alternate;"></div>
-  <div style="position: absolute; bottom: 20%; right: 15%; width: 80px; height: 30px; background: #FFFF00; border-radius: 10px; transform: rotate(-20deg); opacity: 0.8; animation: pulse 2s ease-in-out infinite;"></div>
-  <style>
-    @keyframes float {
-      0% {transform: translateX(-50%);}
-      100% {transform: translateX(0%);}
-    }
-    @keyframes dance {
-      0% {transform: translateY(-50%) rotate(0deg);}
-      100% {transform: translateY(-50%) rotate(10deg) translateX(50px);}
-    }
-    @keyframes twinkle {
-      0% {opacity: 0.2;}
-      100% {opacity: 1; width: 15px; height: 15px;}
-    }
-    @keyframes pulse {
-      0% {transform: scale(1) rotate(-20deg);}
-      50% {transform: scale(1.2) rotate(-10deg);}
-      100% {transform: scale(1) rotate(-20deg);}
-    }
-  </style>
-</div></div>
+<div class="artifact"><div style="
+  width: 100vw;
+  height: 100vh;
+  background: 
+    radial-gradient(circle at center, rgba(40, 0, 0, 0.8) 0%, rgba(20, 0, 0, 0.9) 100%),
+    repeating-linear-gradient(
+      45deg,
+      #300 0px,
+      #300 2px,
+      transparent 2px,
+      transparent 4px,
+      #500 4px,
+      #500 6px,
+      transparent 6px,
+      transparent 8px
+    );
+  position: relative;
+  overflow: hidden;
+"><div style="
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    repeating-radial-gradient(
+      circle at random(20, 80)% random(20, 80)%,
+      transparent 2%,
+      rgba(200, 60, 0, 0.5) 4%
+    );
+  opacity: 0.5;
+  pointer-events: none;
+"></div><div style="
+  position: absolute;
+  bottom: 10%;
+  left: 10%;
+  width: 80%;
+  height: 20px;
+  background: repeating-linear-gradient(
+    to right,
+    transparent 3vw,
+    rgb(150, 50, 50) 3.5vw,
+    rgb(70, 0, 0) 4vw,
+    transparent 4.5vw
+  );
+"></div></div></div>
 <div class="vig"></div>
-<div class="src">current inspiration: New Year's Day parade brings colour to London</div>
+<div class="src">current inspiration: Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say</div>
 <script>
 (() => {
   const ctx = new (window.AudioContext || window.webkitAudioContext)();
